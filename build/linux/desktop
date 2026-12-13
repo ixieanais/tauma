@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Name=tauma
+Comment=Note-Taking App
+# The Exec line includes %u to pass the URL to the application
+Exec=/usr/local/bin/tauma.exe %u
+Terminal=false
+Type=Application
+Icon=tauma.exe
+Categories=Utility;
+StartupWMClass=tauma.exe
+
+ 

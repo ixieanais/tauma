@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@font-face {
+    font-family: Inter;
+    src: url(/Inter.ttf);
+}
+
+* {
+    font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        sans-serif;
+}
