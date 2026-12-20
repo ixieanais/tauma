@@ -1,59 +1,44 @@
-# Welcome to Your New Wails3 Project!
+<div align="center">
 
-Congratulations on generating your Wails3 application! This README will guide you through the next steps to get your project up and running.
+# tauma
 
-## Getting Started
+<img src="docs/logo.png" alt="Logo" width="180">
 
-1. Navigate to your project directory in the terminal.
+**A Space for Your Thoughts**
 
-2. To run your application in development mode, use the following command:
+_Just you and your thoughts._
 
-   ```
-   wails3 dev
-   ```
+[![GitHub Release](https://shieldcn.dev/github/ixieanais/tauma/release.svg?variant=outline&color=a194d9&logoColor=fdfeff&statusDot=true)](https://github.com/ixieanais/tauma/releases)
+[![GitHub last commit](https://shieldcn.dev/github/ixieanais/tauma/last-commit.svg?variant=outline&color=a194d9&logoColor=fdfeff&statusDot=true)](https://github.com/ixieanais/tauma/commits)
+[![GitHub License](https://shieldcn.dev/github/ixieanais/tauma/license.svg?variant=outline&color=a194d9&logoColor=fdfeff&statusDot=true)](https://github.com/ixieanais/tauma)
+![Notes](https://shieldcn.dev/badge/Notes%3F-Yes!.svg?variant=outline&color=a194d9&logoColor=fdfeff&statusDot=true)
 
-   This will start your application and enable hot-reloading for both frontend and backend changes.
+</div>
 
-3. To build your application for production, use:
+## Overview
 
-   ```
-   wails3 build
-   ```
+tauma is a desktop note-taking app built with [Wails v3](https://wails.io) and [Vue](https://vuejs.org).
+It's a native app, so it runs a regular desktop program rather than in a browser tab, and it stays small and fast.
 
-   This will create a production-ready executable in the `build` directory.
+## Installation
 
-## Exploring Wails3 Features
+Since the author doesn't have any operating system other than Windows, the program is only available for Windows on [GitHub Releases](https://github.com/ixieanais/tauma/releases)
 
-Now that you have your project set up, it's time to explore the features that Wails3 offers:
+We recommend downloading the [latest version](https://github.com/ixieanais/tauma/releases/latest).
 
-1. **Check out the examples**: The best way to learn is by example. Visit the `examples` directory in the `v3/examples` directory to see various sample applications.
+## Building
 
-2. **Run an example**: To run any of the examples, navigate to the example's directory and use:
+Requirements: [Go](https://go.dev/dl) 1.27.5, [Node.js](https://nodejs.org/en/download) 24+, `wails3` 3.0.0.
 
-   ```
-   go run .
-   ```
+`wails3 doctor` lists what is missing.
 
-   Note: Some examples may be under development during the alpha phase.
+```bash
+wails3 dev
+wails3 build
+wails3 package
+```
 
-3. **Explore the documentation**: Visit the [Wails3 documentation](https://v3.wails.io/) for in-depth guides and API references.
+## License
 
-4. **Join the community**: Have questions or want to share your progress? Join the [Wails Discord](https://discord.gg/JDdSxwjhGf) or visit the [Wails discussions on GitHub](https://github.com/wailsapp/wails/discussions).
-
-## Project Structure
-
-Take a moment to familiarize yourself with your project structure:
-
-- `frontend/`: Contains your frontend code (HTML, CSS, JavaScript/TypeScript)
-- `main.go`: The entry point of your Go backend
-- `app.go`: Define your application structure and methods here
-- `wails.json`: Configuration file for your Wails project
-
-## Next Steps
-
-1. Modify the frontend in the `frontend/` directory to create your desired UI.
-2. Add backend functionality in `main.go`.
-3. Use `wails3 dev` to see your changes in real-time.
-4. When ready, build your application with `wails3 build`.
-
-Happy coding with Wails3! If you encounter any issues or have questions, don't hesitate to consult the documentation or reach out to the Wails community.
+Copyright © 2026 [ixieanais](https://github.com/ixieanais).<br>
+ivault is [MIT](https://choosealicense.com/licenses/mit) licensed.

@@ -9,15 +9,13 @@ import (
 	"tauma/backend/models"
 )
 
-type NoteService struct {
-	URL string
+type NoteService struct{}
+
+func NewNoteService() *NoteService {
+	return &NoteService{}
 }
 
-func NewNoteService(url string) *NoteService {
-	return &NoteService{URL: url}
-}
-
-func (s *NoteService) Create(note *models.NoteRequest) (*models.NoteResponse, error) {
+func (s *NoteService) Create(url string, note *models.NoteRequest) (*models.NoteResponse, error) {
 	b, err := json.Marshal(&note)
 	if err != nil {
 		return nil, err
@@ -25,7 +23,7 @@ func (s *NoteService) Create(note *models.NoteRequest) (*models.NoteResponse, er
 
 	body := bytes.NewBuffer(b)
 
-	req, err := http.NewRequest("POST", s.URL+"/api/v1/notes", body)
+	req, err := http.NewRequest("POST", url+"/api/v1/notes", body)
 	if err != nil {
 		return nil, err
 	}
@@ -46,15 +44,8 @@ func (s *NoteService) Create(note *models.NoteRequest) (*models.NoteResponse, er
 	return &response, nil
 }
 
-func (s *NoteService) GetAll(folderID *uuid.UUID) ([]models.NoteResponse, error) {
-	var url string
-	if folderID == nil {
-		url = s.URL + "/api/v1/notes"
-	} else {
-		url = s.URL + "/api/v1/notes?folderId=" + folderID.String()
-	}
-
-	req, err := http.NewRequest("GET", url, nil)
+func (s *NoteService) GetAll(url string) ([]models.NoteResponse, error) {
+	req, err := http.NewRequest("GET", url+"/api/v1/notes", nil)
 	if err != nil {
 		return nil, err
 	}
@@ -75,8 +66,8 @@ func (s *NoteService) GetAll(folderID *uuid.UUID) ([]models.NoteResponse, error)
 	return response, nil
 }
 
-func (s *NoteService) Get(id uuid.UUID) (*models.NoteResponse, error) {
-	req, err := http.NewRequest("GET", s.URL+"/api/v1/folders/"+id.String(), nil)
+func (s *NoteService) Get(url string, id uuid.UUID) (*models.NoteResponse, error) {
+	req, err := http.NewRequest("GET", url+"/api/v1/notes/"+id.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -97,7 +88,7 @@ func (s *NoteService) Get(id uuid.UUID) (*models.NoteResponse, error) {
 	return &response, nil
 }
 
-func (s *NoteService) Update(id uuid.UUID, note models.NoteRequest) error {
+func (s *NoteService) Update(url string, id uuid.UUID, note models.NoteRequest) error {
 	b, err := json.Marshal(&note)
 	if err != nil {
 		return err
@@ -105,7 +96,7 @@ func (s *NoteService) Update(id uuid.UUID, note models.NoteRequest) error {
 
 	body := bytes.NewBuffer(b)
 
-	req, err := http.NewRequest("PUT", s.URL+"/api/v1/folders/"+id.String(), body)
+	req, err := http.NewRequest("PUT", url+"/api/v1/notes/"+id.String(), body)
 	if err != nil {
 		return err
 	}
@@ -121,8 +112,8 @@ func (s *NoteService) Update(id uuid.UUID, note models.NoteRequest) error {
 	return nil
 }
 
-func (s *NoteService) Delete(id uuid.UUID) error {
-	req, err := http.NewRequest("DELETE", s.URL+"/api/v1/folders/"+id.String(), nil)
+func (s *NoteService) Delete(url string, id uuid.UUID) error {
+	req, err := http.NewRequest("DELETE", url+"/api/v1/notes/"+id.String(), nil)
 	if err != nil {
 		return err
 	}

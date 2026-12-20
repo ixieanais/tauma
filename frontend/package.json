@@ -13,10 +13,12 @@
     "@lucide/vue": "^1.91.0",
     "@tailwindcss/vite": "^4.3.5",
     "@wailsio/runtime": "3.1.0",
+    "marked": "^18.4.2",
     "tailwindcss": "^4.3.5",
     "vue": "^3.2.45"
   },
   "devDependencies": {
+    "@tailwindcss/typography": "^0.5.20",
     "@types/node": "^26.6.12",
     "@vitejs/plugin-vue": "^6.0.0",
     "typescript": "~5.9.3",

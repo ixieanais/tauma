@@ -1,4 +1,9 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+    --gap: 16px;
+}
 
 @font-face {
     font-family: Inter;
